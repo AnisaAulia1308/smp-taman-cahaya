@@ -71,13 +71,8 @@ ul { list-style: none; }
   transition: transform 0.3s ease;
 }
 
-.brand-logo:hover img {
-  transform: scale(1.05);
-}
-
-.brand-logo.light {
-  background: transparent;
-}
+.brand-logo:hover img { transform: scale(1.05); }
+.brand-logo.light { background: transparent; }
 
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-name {
@@ -121,11 +116,12 @@ ul { list-style: none; }
 .hamburger.open span:nth-child(2) { opacity: 0; }
 .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ========== HERO ========== */
+/* ========== HERO (Desktop) ========== */
 .hero {
   position: relative; min-height: 100vh;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden; text-align: center; color: var(--white);
+  background: var(--primary-dark);
 }
 .hero-bg {
   position: absolute; inset: 0;
@@ -540,16 +536,32 @@ ul { list-style: none; }
   .vision-card { padding: 28px 22px; }
   .sarana-grid { grid-template-columns: 1fr; }
 
-  /* Hero mobile — biar tidak ke-crop aneh */
-  .hero { min-height: 90vh; }
-  .hero-bg {
-    background-position: 40% 35%;
-    background-size: cover;
+  /* === HERO MOBILE: foto tampil utuh, tidak ke-crop === */
+  .hero {
+    min-height: 90vh;
+    background: var(--primary-dark);
   }
-  .hero h1 { font-size: clamp(26px, 7vw, 40px); }
+
+  .hero-bg {
+    background-size: contain;
+    background-position: center top;
+    background-color: var(--primary-dark);
+    background-repeat: no-repeat;
+    animation: none;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(14,51,35,0.75) 0%,
+      rgba(23,77,53,0.65) 60%,
+      rgba(14,51,35,0.92) 100%
+    );
+  }
+
+  .hero h1 { font-size: clamp(26px, 7vw, 38px); }
   .hero p { font-size: 14px; padding: 0 8px; }
 
-  /* Logo mobile tetap proporsional */
   .brand-logo { width: 40px; height: 40px; }
 }
 
